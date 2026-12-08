@@ -58,7 +58,7 @@ PairIntEModuleWidget::PairIntEModuleWidget(QWidget *parent, PairIntEModule *modu
  */
 
 // Update controls within widget
-void PairIntEWidget::updateControls(const Flags<ModuleWidget::UpdateFlags> &updateFlags)
+void PairIntEModuleWidget::updateControls(const Flags<ModuleWidget::UpdateFlags> &updateFlags)
 {
     if (updateFlags.isSet(ModuleWidget::RecreateRenderablesFlag))
         rdfGraph_->clearRenderables();
