@@ -46,6 +46,8 @@
 #include "modules/neutronSQ/neutronSQ.h"
 #include "modules/orientedSDF/gui/orientedSDFWidget.h"
 #include "modules/orientedSDF/orientedSDF.h"
+#include "modules/pairIntE/pairIntE.h"
+#include "modules/pairIntE/gui/pairIntEWidget.h"
 #include "modules/qSpecies/gui/qSpeciesWidget.h"
 #include "modules/qSpecies/qSpecies.h"
 #include "modules/sdf/gui/sdfWidget.h"
@@ -90,6 +92,7 @@ ModuleWidgetProducer::ModuleWidgetProducer()
     registerProducer<MoleculeTorsionModule, MoleculeTorsionModuleWidget>();
     registerProducer<NeutronSQModule, NeutronSQModuleWidget>();
     registerProducer<OrientedSDFModule, OrientedSDFModuleWidget>();
+    registerProducer<PairIntEModule, PairIntEModuleWidget>();
     registerProducer<QSpeciesModule, QSpeciesModuleWidget>();
     registerProducer<SDFModule, SDFModuleWidget>();
     registerProducer<SkeletonModule, SkeletonModuleWidget>();
