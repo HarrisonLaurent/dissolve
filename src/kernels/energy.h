@@ -81,7 +81,7 @@ class EnergyKernel : public GeometryKernel
     /*
      * Base Routines
      */
-    private:
+    public:
     // Return PairPotential energy between atoms
     virtual double pairPotentialEnergy(const Atom &i, const Atom &j, double r) const;
     // Return PairPotential energy between atoms, scaling electrostatic and van der Waals components
