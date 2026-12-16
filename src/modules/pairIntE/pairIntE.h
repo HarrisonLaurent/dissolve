@@ -31,6 +31,8 @@ class PairIntEModule : public Module
     Vec3<double> angleRange_{0.0, 180.0, 1.0};
     // Whether the angular range should be considered symmetric about 90
     bool symmetric_{false};
+    // Range (min, max, binwidth) of energy axis
+    Vec3<double> energyRange_{-400.0, 100.0, 1.0};
     // Target SpeciesSite definitions
     std::vector<const SpeciesSite *> a_, b_, c_;
     // Export file and format for RDF
@@ -39,6 +41,12 @@ class PairIntEModule : public Module
     Data1DExportFileFormat exportFileAndFormatAngle_;
     // Export file and format for DAngle
     Data2DExportFileFormat exportFileAndFormatDAngle_;
+    // Export file and format for PairIntE
+    Data1DExportFileFormat exportFileAndFormatPairIntE_;
+    // Export file and format for EAngle
+    Data2DExportFileFormat exportFileAndFormatEAngle_;
+    // Export file and format for EDist
+    Data2DExportFileFormat exportFileAndFormatEDist_;
 
     /*
      * Processing
