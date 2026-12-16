@@ -27,6 +27,8 @@ PairIntEModule::PairIntEModule() : Module(ModuleTypes::PairIntE)
                                      Vec3<double>(0.0, 0.0, 1.0e-5), std::nullopt, Vec3Labels::MinMaxBinwidthlabels);
     keywords_.add<Vec3DoubleKeyword>("AngleRange", "Range (min, max, binwidth) of angle binning", angleRange_,
                                      Vec3<double>(0.0, 0.0, 1.0e-5), std::nullopt, Vec3Labels::MinMaxBinwidthlabels);
+    keywords_.add<Vec3DoubleKeyword>("EnergyRange", "Range (min, max, binwidth) of energy binning", energyRange_,
+                                     Vec3<double>(0.0, 0.0, 1.0e-5), std::nullopt, Vec3Labels::MinMaxBinwidthlabels);
 
     keywords_.setOrganisation("Options", "Exclusions", "Options to exclude specific pairs from the calculation.");
     keywords_.add<BoolKeyword>("ExcludeSameMolecule",
