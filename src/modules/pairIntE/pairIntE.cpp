@@ -42,4 +42,13 @@ PairIntEModule::PairIntEModule() : Module(ModuleTypes::PairIntE)
     keywords_.add<FileAndFormatKeyword>("ExportDAngle",
                                         "File format and file name under which to save calculated A-B...C angle map",
                                         exportFileAndFormatDAngle_, "EndExportDAngle");
+    keywords_.add<FileAndFormatKeyword>("ExportPairIntE",
+                                        "File format and file name under which to save calculated molecule B - molecule C interaction energy histogram",
+                                        exportFileAndFormatPairIntE_, "EndExportPairIntE");
+    keywords_.add<FileAndFormatKeyword>("ExportEAngle",
+                                        "File format and file name under which to save calculated A-B...C energy - angle map",
+                                        exportFileAndFormatEAngle_, "EndExportEAngle");
+    keywords_.add<FileAndFormatKeyword>("ExportEDist",
+                                        "File format and file name under which to save calculated B - C energy -distance map",
+                                        exportFileAndFormatEDist_, "EndExportEDist");
 }
