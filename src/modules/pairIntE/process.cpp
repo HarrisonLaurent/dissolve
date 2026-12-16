@@ -40,11 +40,29 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     auto [dAngle, dAngleStatus] = processingData.realiseIf<Histogram2D>("dAngle", name(), GenericItem::InRestartFileFlag);
     if (dAngleStatus == GenericItem::ItemStatus::Created)
         dAngle.initialise(distanceRange_.x, distanceRange_.y, distanceRange_.z, angleRange_.x, angleRange_.y, angleRange_.z);
+    
+    // Energy(MolB-MolC)
+    auto [eBC, eBCStatus] = processingData.realiseIf<Histogram1D>("eBC", name(), GenericItem::InRestartFileFlag);
+    if (eBCStatus == GenericItem::ItemStatus::Created)
+        eBC.initialise(energyRange_.x, energyRange_.y, energyRange_.z);
 
+    // EAngle(A-BC)
+    auto [eAngle, eAngleStatus] = processingData.realiseIf<Histogram2D>("eAngle", name(), GenericItem::InRestartFileFlag);
+    if (eAngleStatus == GenericItem::ItemStatus::Created)
+        eAngle.initialise(angleRange_.x, angleRange_.y, angleRange_.z, energyRange_.x, energyRange_.y, energyRange_.z);
+
+    // EDist(B-C)
+    auto [eDist, eDistStatus] = processingData.realiseIf<Histogram2D>("eDist", name(), GenericItem::InRestartFileFlag);
+    if (eDistStatus == GenericItem::ItemStatus::Created)
+        eDist.initialise(distanceRange_.x, distanceRange_.y, distanceRange_.z, energyRange_.x, energyRange_.y, energyRange_.z);
+    
     dAngle.zeroBins();
     rBC.zeroBins();
     aABC.zeroBins();
-
+    eAngle.zeroBins();
+    eDist.zeroBins();
+    eBC.zeroBins();
+    
     // Site statistics
     auto nASelections = 1;
     auto nAAvailable = a.sites().size(), nACumulative = a.sites().size();
@@ -67,7 +85,6 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
 
             for (const auto &[siteC, indexC] : c.sites())
             {
-
                 if (excludeSameMolecule_ && (siteC->molecule() == siteB->molecule()))
                     continue;
 
@@ -76,6 +93,28 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
 
                 auto distanceBC = targetConfiguration_->box()->minimumDistance(siteB->origin(), siteC->origin());
                 auto angle = targetConfiguration_->box()->angleInDegrees(siteA->origin(), siteB->origin(), siteC->origin());
+    	auto molB = siteB->molecule();
+	    auto molC = siteC->molecule();
+
+	    double pairEnergy = 0.0;
+
+	    for (auto *atomB : molB->atoms())
+	    {
+    		    for (auto *atomC : molC->atoms())
+    		    {
+        		    auto r =
+            		    targetConfiguration_->box()->minimumDistance(
+                		    atomB->r(),
+                		    atomC->r());
+
+        		    pairEnergy +=
+            			    energyKernel.pairPotentialEnergy(
+                			    *atomB,
+                			    *atomC,
+                			    r);
+    		    }
+	    }
+                
                 if (symmetric_ && angle > 90.0)
                     angle = 180.0 - angle;
 
@@ -92,6 +131,9 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     dAngle.accumulate();
     rBC.accumulate();
     aABC.accumulate();
+    eAngle.accumulate();
+    eDist.accumulate();
+    eBC.accumulate();
 
     // RDF(B-C)
     auto &rBCNormalised = processingData.realise<Data1D>("RDF(BC)", name(), GenericItem::InRestartFileFlag);
@@ -127,6 +169,38 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     // Normalise by spherical shell
     dAngleNormaliser.normaliseBySphericalShell();
 
+    // Energy(MolB-MolC)
+    constexpr double N_A = 6.02214076e23;
+    auto &eBCNormalised = processingData.realise<Data1D>("eBC", name(), GenericItem::InRestartFileFlag);
+    eBCNormalised = eBC.accumulatedData();
+    DataOperator1D eBCNormaliser(eBCNormalised);
+    // Put energy into units of kJ/mol
+    eBCNormaliser.divide(1000 / N_A);
+
+    // EAngle(A-BC)
+    auto &eAngleNormalised = processingData.realise<Data2D>("EAngle(A-BC)", name(), GenericItem::InRestartFileFlag);
+    eAngleNormalised = eAngle.accumulatedData();
+    DataOperator2D eAngleNormaliser(eAngleNormalised);
+    // Normalise by value / sin(y) / sin(yDelta)
+    eAngleNormaliser.operate([&](const auto &x, const auto &xDelta, const auto &y, const auto &yDelta, const auto &value)
+                             { return (symmetric_ ? value : value * 2.0) / sin(y / DEGRAD) / sin(yDelta / DEGRAD); });
+    // Put energy into units of kJ/mol
+    eBCNormaliser.divide(1000 / N_A);
+
+    // EDist (B-C)
+    auto &eDistNormalised = processingData.realise<Data2D>("EDist(B-C)", name(), GenericItem::InRestartFileFlag);
+    eDistNormalised = eDist.accumulatedData();
+    DataOperator2D eDistNormaliser(eDistNormalised);
+    // Normalise by A site population
+    eDistNormaliser.divide(double(nACumulative) / nASelections);
+    // Normalise by B site population density
+    eDistNormaliser.divide((double(nBAvailable) / nBSelections) / targetConfiguration_->box()->volume());
+    // Normalise by spherical shell
+    eDistNormaliser.normaliseBySphericalShell();
+    // Put energy into units of kJ/mol
+    eBCNormaliser.divide(1000 / N_A);
+
+
     // Save RDF(A-B) data?
     if (!DataExporter<Data1D, Data1DExportFileFormat>::exportData(rBCNormalised, exportFileAndFormatRDF_,
                                                                   moduleContext.processPool()))
@@ -139,6 +213,21 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
 
     // Save DAngle(A-(B-C)) data?
     if (!DataExporter<Data2D, Data2DExportFileFormat>::exportData(dAngleNormalised, exportFileAndFormatDAngle_,
+                                                                  moduleContext.processPool()))
+        return ExecutionResult::Failed;
+
+    // Save Energy(B-C) data?
+    if (!DataExporter<Data1D, Data1DExportFileFormat>::exportData(eBCNormalised, exportFileAndFormatPairIntE_,
+                                                                  moduleContext.processPool()))
+        return ExecutionResult::Failed;
+
+    // Save EAngle(A-(B-C)) data?
+    if (!DataExporter<Data2D, Data2DExportFileFormat>::exportData(eAngleNormalised, exportFileAndFormatEAngle_,
+                                                                  moduleContext.processPool()))
+        return ExecutionResult::Failed;
+
+    // Save EDist(B-C) data?
+    if (!DataExporter<Data2D, Data2DExportFileFormat>::exportData(eDistNormalised, exportFileAndFormatEDist_,
                                                                   moduleContext.processPool()))
         return ExecutionResult::Failed;
 
