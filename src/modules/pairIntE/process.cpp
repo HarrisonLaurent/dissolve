@@ -6,6 +6,7 @@
 #include "analyser/dataOperator2D.h"
 #include "analyser/siteSelector.h"
 #include "base/sysFunc.h"
+#include "kernels/producer.h"
 #include "main/dissolve.h"
 #include "math/histogram1D.h"
 #include "math/histogram2D.h"
