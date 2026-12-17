@@ -16,6 +16,7 @@
 Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
 {
     auto &processingData = moduleContext.dissolve().processingModuleData();
+	auto kernel = KernelProducer::energyKernel(cfg, procPool, potentialMap);
 
     // Select site A
     SiteSelector a(targetConfiguration_, a_);
