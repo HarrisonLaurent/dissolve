@@ -17,7 +17,7 @@
 Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
 {
     auto &processingData = moduleContext.dissolve().processingModuleData();
-	auto kernel = KernelProducer::EnergyKernel(targetConfiguration_, moduleContext.processPool(), moduleContext.dissolve().potentialMap());
+	auto kernel = KernelProducer::energyKernel(targetConfiguration_, moduleContext.processPool(), moduleContext.dissolve().potentialMap());
 
     // Select site A
     SiteSelector a(targetConfiguration_, a_);
@@ -110,7 +110,7 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
                 		    atomC->r());
 
         		    pairEnergy +=
-            			    energyKernel.pairPotentialEnergy(
+            			    EnergyKernel.pairPotentialEnergy(
                 			    *atomB,
                 			    *atomC,
                 			    r);
