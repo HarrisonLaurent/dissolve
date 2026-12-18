@@ -111,7 +111,7 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
                 		    atomC->r());
 
         		    pairEnergy +=
-            			    energyKernel.pairPotentialEnergy(
+            			    energyKernel->pairPotentialEnergy(
                 			    *atomB,
                 			    *atomC,
                 			    r);
