@@ -101,6 +101,12 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
 
 	    double pairEnergy = 0.0;
 
+		// Print the molecular pair being analysed
+        Messenger::print(
+            "PairIntE: Calculating interaction between Molecule {} and Molecule {}\n",
+            molB->arrayIndex(),
+            molC->arrayIndex());
+
 	    for (auto *atomB : molB->atoms())
 	    {
     		    for (auto *atomC : molC->atoms())
@@ -117,6 +123,21 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
                 			    r);
     		    }
 	    }
+
+		// Print total intermolecular interaction energy
+        Messenger::print(
+            "PairIntE: Molecule {} - Molecule {} | Total E = {:.6f} kJ/mol\n",
+            molB->arrayIndex(),
+            molC->arrayIndex(),
+            pairEnergy);
+
+        // Print corresponding site separation and angle
+        Messenger::print(
+            "PairIntE: Distance BC = {:.4f} A | Angle ABC = {:.4f} degrees\n",
+            distanceBC,
+            angle);
+
+        Messenger::print("\n");
                 
                 if (symmetric_ && angle > 90.0)
                     angle = 180.0 - angle;
