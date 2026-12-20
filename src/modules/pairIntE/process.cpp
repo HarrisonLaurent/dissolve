@@ -174,7 +174,7 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
 
     // Energy(MolB-MolC)
     constexpr double N_A = 6.02214076e23;
-    auto &eBCNormalised = processingData.realise<Data1D>("eBC", name(), GenericItem::InRestartFileFlag);
+    auto &eBCNormalised = processingData.realise<Data1D>("Energy (BC)", name(), GenericItem::InRestartFileFlag);
     eBCNormalised = eBC.accumulatedData();
     DataOperator1D eBCNormaliser(eBCNormalised);
     // Put energy into units of kJ/mol
