@@ -146,6 +146,9 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
                 {
                     rBC.bin(distanceBC);
                     aABC.bin(angle);
+					eBC.bin(pairEnergy);
+					eAngle.bin(angle,pairEnergy);
+					eDist.bin(distanceBC,pairEnergy);
                 }
             }
         }
