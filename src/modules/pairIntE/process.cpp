@@ -197,12 +197,12 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     dAngleNormaliser.normaliseBySphericalShell();
 
     // Energy(MolB-MolC)
-    constexpr double N_A = 6.02214076e23;
+    //constexpr double N_A = 6.02214076e23;
     auto &eBCNormalised = processingData.realise<Data1D>("Energy (BC)", name(), GenericItem::InRestartFileFlag);
     eBCNormalised = eBC.accumulatedData();
     DataOperator1D eBCNormaliser(eBCNormalised);
     // Put energy into units of kJ/mol
-    eBCNormaliser.divide(1000 / N_A);
+    eBCNormaliser.divide(1);
 
     // EAngle(A-BC)
     auto &eAngleNormalised = processingData.realise<Data2D>("EAngle(A-BC)", name(), GenericItem::InRestartFileFlag);
@@ -212,7 +212,7 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     eAngleNormaliser.operate([&](const auto &x, const auto &xDelta, const auto &y, const auto &yDelta, const auto &value)
                              { return (symmetric_ ? value : value * 2.0) / sin(y / DEGRAD) / sin(yDelta / DEGRAD); });
     // Put energy into units of kJ/mol
-    eBCNormaliser.divide(1000 / N_A);
+    eBCNormaliser.divide(1);
 
     // EDist (B-C)
     auto &eDistNormalised = processingData.realise<Data2D>("EDist(B-C)", name(), GenericItem::InRestartFileFlag);
@@ -225,7 +225,7 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     // Normalise by spherical shell
     eDistNormaliser.normaliseBySphericalShell();
     // Put energy into units of kJ/mol
-    eBCNormaliser.divide(1000 / N_A);
+    eBCNormaliser.divide(1);
 
 
     // Save RDF(A-B) data?
