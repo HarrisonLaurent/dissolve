@@ -208,9 +208,9 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     auto &eAngleNormalised = processingData.realise<Data2D>("EAngle(A-BC)", name(), GenericItem::InRestartFileFlag);
     eAngleNormalised = eAngle.accumulatedData();
     DataOperator2D eAngleNormaliser(eAngleNormalised);
-    // Normalise by value / sin(y) / sin(yDelta)
+    // Normalise by value / sin(x) / sin(xDelta)
     eAngleNormaliser.operate([&](const auto &x, const auto &xDelta, const auto &y, const auto &yDelta, const auto &value)
-                             { return (symmetric_ ? value : value * 2.0) / sin(y / DEGRAD) / sin(yDelta / DEGRAD); });
+                             { return (symmetric_ ? value : value * 2.0) / sin(x / DEGRAD) / sin(xDelta / DEGRAD); });
     // Put energy into units of kJ/mol
     eBCNormaliser.divide(1);
 
