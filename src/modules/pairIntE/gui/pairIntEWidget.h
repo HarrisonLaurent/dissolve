@@ -30,7 +30,8 @@ class PairIntEModuleWidget : public ModuleWidget
     // Main form declaration
     Ui::PairIntEModuleWidget ui_;
     // DataViewers contained within this widget
-    DataViewer *rdfGraph_, *angleGraph_, *dAngleGraph_, *pairIntEGraph_, *eAngleGraph_, *eDistGraph_;
+    //DataViewer *rdfGraph_, *angleGraph_, *dAngleGraph_, *pairIntEGraph_, *eAngleGraph_, *eDistGraph_;
+    DataViewer *rdfGraph_, *pairIntEGraph_, *eAngleGraph_, *eDistGraph_;
 
     public:
     // Update controls within widget
