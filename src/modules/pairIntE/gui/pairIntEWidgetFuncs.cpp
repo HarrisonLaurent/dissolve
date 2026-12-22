@@ -99,9 +99,6 @@ void PairIntEModuleWidget::updateControls(const Flags<ModuleWidget::UpdateFlags>
 {
     if (updateFlags.isSet(ModuleWidget::RecreateRenderablesFlag))
         rdfGraph_->clearRenderables();
-        pairIntEGraph_->clearRenderables();
-        eAngleGraph_->clearRenderables();
-        eDistGraph_->clearRenderables();
 
     // Calculated B...C RDF
     if (rdfGraph_->renderables().empty())
