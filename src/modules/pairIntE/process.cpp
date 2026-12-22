@@ -212,11 +212,11 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     eAngleNormaliser.operate([&](const auto &x, const auto &xDelta, const auto &y, const auto &yDelta, const auto &value)
                              { return (symmetric_ ? value : value * 2.0) / sin(x / DEGRAD) / sin(xDelta / DEGRAD); });
 	// Normalise by A site population
-    dAngleNormaliser.divide(double(nACumulative) / nASelections);
+    eAngleNormaliser.divide(double(nACumulative) / nASelections);
     // Normalise by B site population density
-    dAngleNormaliser.divide((double(nBAvailable) / nBSelections) / targetConfiguration_->box()->volume());
+    eAngleNormaliser.divide((double(nBAvailable) / nBSelections) / targetConfiguration_->box()->volume());
     // Normalise by spherical shell
-    dAngleNormaliser.normaliseBySphericalShell();
+    eAngleNormaliser.normaliseBySphericalShell();
     // Put energy into units of kJ/mol
     eBCNormaliser.divide(1);
 
