@@ -215,8 +215,6 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     eAngleNormaliser.divide(double(nACumulative) / nASelections);
     // Normalise by B site population density
     eAngleNormaliser.divide((double(nBAvailable) / nBSelections) / targetConfiguration_->box()->volume());
-    // Normalise by spherical shell
-    eAngleNormaliser.normaliseBySphericalShell();
     // Put energy into units of kJ/mol
     eBCNormaliser.divide(1);
 
