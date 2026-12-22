@@ -71,7 +71,7 @@ PairIntEModuleWidget::PairIntEModuleWidget(QWidget *parent, PairIntEModule *modu
     eAngleView.axes().setTitle(1, "Energy, kJ/mol");
     eAngleView.axes().setRange(1, -500.0, 100.0);
     eAngleView.axes().setTitle(2, "Normalised Population");
-    eAngleView.axes().setRange(2, 0.0, 0.01);
+    //eAngleView.axes().setRange(2, 0.0, 0.01);
     eAngleView.setAutoFollowType(View::AllAutoFollow);
 
     // Set up Energy-Distance graph
