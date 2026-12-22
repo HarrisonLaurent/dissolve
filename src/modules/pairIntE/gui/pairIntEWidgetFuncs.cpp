@@ -120,7 +120,7 @@ void PairIntEModuleWidget::updateControls(const Flags<ModuleWidget::UpdateFlags>
 
     // Calculated energy histogram
     if (pairIntEGraph_->renderables().empty())
-        pairIntEGraph_->createRenderable<RenderableData1D>(std::format("{}//Energy(BC)", module_->name()), "Molecule B - Molecule C Energy")
+        pairIntEGraph_->createRenderable<RenderableData1D>(std::format("{}//Energy (BC)", module_->name()), "Molecule B - Molecule C Energy")
             ->setColour(StockColours::PurpleStockColour);
 
     // Calculated angle-energy map
@@ -134,7 +134,7 @@ void PairIntEModuleWidget::updateControls(const Flags<ModuleWidget::UpdateFlags>
     // Calculated distance-energy map
     if (eDistGraph_->renderables().empty())
     {
-        auto x = eDistGraph_->createRenderable<RenderableData2D>(std::format("{}//EDist(BC)", module_->name()),
+        auto x = eDistGraph_->createRenderable<RenderableData2D>(std::format("{}//EDist(B-C)", module_->name()),
                                                                   "Energy vs B-C distance");
         x->colour().setStyle(ColourDefinition::HSVGradientStyle);
     }
