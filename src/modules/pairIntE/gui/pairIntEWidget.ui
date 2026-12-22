@@ -47,26 +47,28 @@
      </property>
      <widget class="QWidget" name="">
       <layout class="QVBoxLayout" name="verticalLayout">
-       //<item>
-        //<widget class="DataWidget" name="RDFPlotWidget" native="true">
-         //<property name="sizePolicy">
-          //<sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-           //<horstretch>0</horstretch>
-           //<verstretch>0</verstretch>
-          //</sizepolicy>
-         //</property>
-        //</widget>
-       //</item>
-       //<item>
-        //<widget class="DataWidget" name="AnglePlotWidget" native="true">
-         //<property name="sizePolicy">
-          //<sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-           //<horstretch>0</horstretch>
-           //<verstretch>0</verstretch>
-          //</sizepolicy>
-         //</property>
-        //</widget>
-       //</item>
+       <item>
+        <widget class="DataWidget" name="RDFPlotWidget" native="true">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <!--
+       <item>
+        <widget class="DataWidget" name="AnglePlotWidget" native="true">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       -->
        <item>
         <widget class="DataWidget" name="PairIntEPlotWidget" native="true">
          <property name="sizePolicy">
@@ -79,14 +81,16 @@
        </item>
       </layout>
      </widget>
-     //<widget class="DataWidget" name="DAnglePlotWidget" native="true">
-      //<property name="sizePolicy">
-       //<sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-        //<horstretch>0</horstretch>
-        //<verstretch>0</verstretch>
-       //</sizepolicy>
-      //</property>
-     //</widget>
+     <!--
+     <widget class="DataWidget" name="DAnglePlotWidget" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+     </widget>
+     -->
      <widget class="DataWidget" name="EAnglePlotWidget" native="true">
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
