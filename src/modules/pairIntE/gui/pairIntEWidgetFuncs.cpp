@@ -27,28 +27,28 @@ PairIntEModuleWidget::PairIntEModuleWidget(QWidget *parent, PairIntEModule *modu
     rdfView.setAutoFollowType(View::AllAutoFollow);
 
     // Set up Angle graph
-    angleGraph_ = ui_.AnglePlotWidget->dataViewer();
+    //angleGraph_ = ui_.AnglePlotWidget->dataViewer();
 
-    View &angleView = angleGraph_->view();
-    angleView.setViewType(View::FlatXYView);
-    angleView.axes().setTitle(0, "Angle, \\sym{degree}");
-    angleView.axes().setRange(0, 0.0, 180.0);
-    angleView.axes().setTitle(1, "Normalised Population");
-    angleView.axes().setRange(1, 0.0, 5.0);
-    angleView.setAutoFollowType(View::AllAutoFollow);
+    //View &angleView = angleGraph_->view();
+    //angleView.setViewType(View::FlatXYView);
+    //angleView.axes().setTitle(0, "Angle, \\sym{degree}");
+    //angleView.axes().setRange(0, 0.0, 180.0);
+    //angleView.axes().setTitle(1, "Normalised Population");
+    //angleView.axes().setRange(1, 0.0, 5.0);
+    //angleView.setAutoFollowType(View::AllAutoFollow);
 
     // Set up Distance-Angle graph
-    dAngleGraph_ = ui_.DAnglePlotWidget->dataViewer();
+    //dAngleGraph_ = ui_.DAnglePlotWidget->dataViewer();
 
-    View &dAngleView = dAngleGraph_->view();
-    dAngleView.setViewType(View::FlatXYView);
-    dAngleView.axes().setTitle(0, "\\it{r}, \\sym{angstrom}");
-    dAngleView.axes().setRange(0, 0.0, 5.0);
-    dAngleView.axes().setTitle(1, "Angle, \\sym{degree}");
-    dAngleView.axes().setRange(1, 0.0, 180.0);
-    dAngleView.axes().setTitle(2, "Normalised Population");
-    dAngleView.axes().setRange(2, 0.0, 0.01);
-    dAngleView.setAutoFollowType(View::AllAutoFollow);
+    //View &dAngleView = dAngleGraph_->view();
+    //dAngleView.setViewType(View::FlatXYView);
+    //dAngleView.axes().setTitle(0, "\\it{r}, \\sym{angstrom}");
+    //dAngleView.axes().setRange(0, 0.0, 5.0);
+    //dAngleView.axes().setTitle(1, "Angle, \\sym{degree}");
+    //dAngleView.axes().setRange(1, 0.0, 180.0);
+    //dAngleView.axes().setTitle(2, "Normalised Population");
+    //dAngleView.axes().setRange(2, 0.0, 0.01);
+    //dAngleView.setAutoFollowType(View::AllAutoFollow);
 
     // Set up Energy graph
     pairIntEGraph_ = ui_.PairIntEPlotWidget->dataViewer();
@@ -106,17 +106,17 @@ void PairIntEModuleWidget::updateControls(const Flags<ModuleWidget::UpdateFlags>
             ->setColour(StockColours::BlueStockColour);
 
     // Calculated angle histogram
-    if (angleGraph_->renderables().empty())
-        angleGraph_->createRenderable<RenderableData1D>(std::format("{}//Angle(ABC)", module_->name()), "A-B...C Angle")
-            ->setColour(StockColours::RedStockColour);
+    //if (angleGraph_->renderables().empty())
+    //    angleGraph_->createRenderable<RenderableData1D>(std::format("{}//Angle(ABC)", module_->name()), "A-B...C Angle")
+    //        ->setColour(StockColours::RedStockColour);
 
     // Calculated distance-angle map
-    if (dAngleGraph_->renderables().empty())
-    {
-        auto x = dAngleGraph_->createRenderable<RenderableData2D>(std::format("{}//DAngle(A-BC)", module_->name()),
-                                                                  "B...C vs A-B...C");
-        x->colour().setStyle(ColourDefinition::HSVGradientStyle);
-    }
+    //if (dAngleGraph_->renderables().empty())
+    //{
+    //    auto x = dAngleGraph_->createRenderable<RenderableData2D>(std::format("{}//DAngle(A-BC)", module_->name()),
+    //                                                              "B...C vs A-B...C");
+    //    x->colour().setStyle(ColourDefinition::HSVGradientStyle);
+    //}
 
     // Calculated energy histogram
     if (pairIntEGraph_->renderables().empty())
@@ -141,22 +141,22 @@ void PairIntEModuleWidget::updateControls(const Flags<ModuleWidget::UpdateFlags>
 
     // Validate renderables if they need it
     rdfGraph_->validateRenderables(dissolve_.processingModuleData());
-    angleGraph_->validateRenderables(dissolve_.processingModuleData());
-    dAngleGraph_->validateRenderables(dissolve_.processingModuleData());
+    //angleGraph_->validateRenderables(dissolve_.processingModuleData());
+    //dAngleGraph_->validateRenderables(dissolve_.processingModuleData());
     pairIntEGraph_->validateRenderables(dissolve_.processingModuleData());
     eAngleGraph_->validateRenderables(dissolve_.processingModuleData());
     eDistGraph_->validateRenderables(dissolve_.processingModuleData());
 
     ui_.RDFPlotWidget->updateToolbar();
-    ui_.AnglePlotWidget->updateToolbar();
-    ui_.DAnglePlotWidget->updateToolbar();
+    //ui_.AnglePlotWidget->updateToolbar();
+    //ui_.DAnglePlotWidget->updateToolbar();
     ui_.PairIntEPlotWidget->updateToolbar();
     ui_.EAnglePlotWidget->updateToolbar();
     ui_.EDistPlotWidget->updateToolbar();
 
     rdfGraph_->postRedisplay();
-    angleGraph_->postRedisplay();
-    dAngleGraph_->postRedisplay();
+    //angleGraph_->postRedisplay();
+    //dAngleGraph_->postRedisplay();
     pairIntEGraph_->postRedisplay();
     eAngleGraph_->postRedisplay();
     eDistGraph_->postRedisplay();
