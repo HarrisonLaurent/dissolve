@@ -96,6 +96,8 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
 
                 auto distanceBC = targetConfiguration_->box()->minimumDistance(siteB->origin(), siteC->origin());
                 auto angle = targetConfiguration_->box()->angleInDegrees(siteA->origin(), siteB->origin(), siteC->origin());
+				bool includeEBC = distanceBC <= eBCCutoff_;
+				bool includeEAngle = distanceBC <= eAngleCutoff_;
     	auto molB = siteB->molecule();
 	    auto molC = siteC->molecule();
 
@@ -124,6 +126,53 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     		    }
 	    }
 
+		double pairEnergyHist = 0.0;
+
+        // Calculate energy only when the B-C distance satisfies the cutoff
+        if (includeEBC)
+        {
+            for (auto *atomB : molB->atoms())
+            {
+                for (auto *atomC : molC->atoms())
+                {
+                    auto r =
+                        targetConfiguration_->box()->minimumDistance(
+                            atomB->r(),
+                            atomC->r());
+
+                    pairEnergyHist +=
+                        energyKernel->pairPotentialEnergy(
+                            *atomB,
+                            *atomC,
+                            r);
+                }
+            }
+        }
+
+		double pairEnergyAngle = 0.0;
+
+        // Calculate energy only when the B-C distance satisfies the cutoff
+        if (includeEAngle)
+        {
+            for (auto *atomB : molB->atoms())
+            {
+                for (auto *atomC : molC->atoms())
+                {
+                    auto r =
+                        targetConfiguration_->box()->minimumDistance(
+                            atomB->r(),
+                            atomC->r());
+
+                    pairEnergyAngle +=
+                        energyKernel->pairPotentialEnergy(
+                            *atomB,
+                            *atomC,
+                            r);
+                }
+            }
+        }
+
+
 		// Print total intermolecular interaction energy
         //Messenger::print(
         //    "PairIntE: Molecule {} - Molecule {} | Total E = {:.6f} kJ/mol\n",
@@ -146,9 +195,15 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
                 {
                     rBC.bin(distanceBC);
                     aABC.bin(angle);
-					eBC.bin(pairEnergy);
-					eAngle.bin(angle,pairEnergy);
 					eDist.bin(distanceBC,pairEnergy);
+                }
+				if (includeEBC)
+                {
+                    eBC.bin(pairEnergyHist);
+                }
+				if (includeEAngle)
+                {
+                    eAngle.bin(angle,pairEnergyAngle);
                 }
             }
         }
