@@ -201,7 +201,9 @@ Module::ExecutionResult PairIntEModule::process(ModuleContext &moduleContext)
     auto &eBCNormalised = processingData.realise<Data1D>("Energy (BC)", name(), GenericItem::InRestartFileFlag);
     eBCNormalised = eBC.accumulatedData();
     DataOperator1D eBCNormaliser(eBCNormalised);
-    // Put energy into units of kJ/mol
+    // Normalise to 1.0
+    eBCNormaliser.normaliseSumTo();
+	// Put energy into units of kJ/mol
     eBCNormaliser.divide(1);
 
     // EAngle(A-BC)
