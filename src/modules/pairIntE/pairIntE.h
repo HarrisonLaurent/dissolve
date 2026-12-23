@@ -29,6 +29,9 @@ class PairIntEModule : public Module
     Vec3<double> distanceRange_{0.0, 10.0, 0.05};
     // Range (min, max, binwidth) of angle axis
     Vec3<double> angleRange_{0.0, 180.0, 1.0};
+    // Maximum B-C site separation for energy histogram and eAngle calculations
+    double eBCCutoff_{10.0};
+    double eAngleCutoff_{10.0};
     // Whether the angular range should be considered symmetric about 90
     bool symmetric_{false};
     // Range (min, max, binwidth) of energy axis
