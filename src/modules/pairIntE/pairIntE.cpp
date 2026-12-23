@@ -30,6 +30,9 @@ PairIntEModule::PairIntEModule() : Module(ModuleTypes::PairIntE)
     keywords_.add<Vec3DoubleKeyword>("EnergyRange", "Range (min, max, binwidth) of energy binning", energyRange_,
                                      Vec3<double>(-10000.0, -10000.0, 1.0e-5), std::nullopt, Vec3Labels::MinMaxBinwidthlabels);
 
+    keywords_.add<DoubleKeyword>("EBCCutoff", "Maximum Site A - Site C distance for energy histogram", eBCCutoff_);
+    keywords_.add<DoubleKeyword>("EAngleCutoff", "Maximum Site A - Site C distance for angle - energy map", eAngleCutoff_);
+
     keywords_.setOrganisation("Options", "Exclusions", "Options to exclude specific pairs from the calculation.");
     keywords_.add<BoolKeyword>("ExcludeSameMolecule",
                                "Whether to exclude correlations between B and C sites on the same molecule",
