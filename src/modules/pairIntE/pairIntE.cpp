@@ -42,12 +42,12 @@ PairIntEModule::PairIntEModule() : Module(ModuleTypes::PairIntE)
     keywords_.setOrganisation("Export");
     keywords_.add<FileAndFormatKeyword>("ExportRDF", "File format and file name under which to save calculated B-C RDF",
                                         exportFileAndFormatRDF_, "EndExportRDF");
-    keywords_.add<FileAndFormatKeyword>("ExportAngle",
-                                        "File format and file name under which to save calculated A-B...C angle histogram",
-                                        exportFileAndFormatAngle_, "EndExportAngle");
-    keywords_.add<FileAndFormatKeyword>("ExportDAngle",
-                                        "File format and file name under which to save calculated A-B...C angle map",
-                                        exportFileAndFormatDAngle_, "EndExportDAngle");
+    //keywords_.add<FileAndFormatKeyword>("ExportAngle",
+    //                                    "File format and file name under which to save calculated A-B...C angle histogram",
+    //                                    exportFileAndFormatAngle_, "EndExportAngle");
+    //keywords_.add<FileAndFormatKeyword>("ExportDAngle",
+    //                                    "File format and file name under which to save calculated A-B...C angle map",
+    //                                    exportFileAndFormatDAngle_, "EndExportDAngle");
     keywords_.add<FileAndFormatKeyword>("ExportPairIntE",
                                         "File format and file name under which to save calculated molecule B - molecule C interaction energy histogram",
                                         exportFileAndFormatPairIntE_, "EndExportPairIntE");
