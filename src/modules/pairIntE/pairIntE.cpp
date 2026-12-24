@@ -4,6 +4,7 @@
 #include "modules/pairIntE/pairIntE.h"
 #include "keywords/bool.h"
 #include "keywords/configuration.h"
+#include "keywords/double.h"
 #include "keywords/fileAndFormat.h"
 #include "keywords/speciesSiteVector.h"
 #include "keywords/vec3Double.h"
